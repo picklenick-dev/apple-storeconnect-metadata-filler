@@ -1,0 +1,513 @@
+/* =============================================================================
+   App Store Connect Metadata Filler - Popup Styles
+   ============================================================================= */
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 560px;
+  min-height: 520px;
+  max-height: 700px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: #1d1d1f;
+  background: #f5f5f7;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =============================================================================
+   SVG Icons
+   ============================================================================= */
+
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: -1px;
+  flex-shrink: 0;
+}
+
+.btn-icon-svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: -1px;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.btn .btn-icon-svg {
+  color: inherit;
+}
+
+/* Only-icon button (no text label) */
+button .btn-icon-svg:only-child {
+  margin-right: 0;
+}
+
+/* =============================================================================
+   Header
+   ============================================================================= */
+
+#header {
+  background: linear-gradient(135deg, #0070c9 0%, #005bb5 100%);
+  color: white;
+  padding: 14px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-top h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.page-info {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+#app-name {
+  font-weight: 500;
+}
+
+.badge {
+  background: rgba(255,255,255,0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* =============================================================================
+   Message Boxes
+   ============================================================================= */
+
+.message-box {
+  padding: 20px 16px;
+  text-align: center;
+  margin: 16px;
+  border-radius: 8px;
+}
+
+.message-box.warning {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  color: #856404;
+}
+
+.message-box p {
+  margin-bottom: 4px;
+}
+
+.hint {
+  font-size: 11px;
+  color: #86868b;
+}
+
+/* =============================================================================
+   Toolbar
+   ============================================================================= */
+
+.toolbar {
+  padding: 10px 14px;
+  background: white;
+  border-bottom: 1px solid #e5e5ea;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* =============================================================================
+   Buttons
+   ============================================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.btn-lg {
+  padding: 10px 20px;
+  font-size: 14px;
+  width: 100%;
+}
+
+.btn-primary {
+  background: #0070c9;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #005bb5;
+}
+
+.btn-outline {
+  background: white;
+  color: #0070c9;
+  border: 1px solid #0070c9;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #e8f4fd;
+}
+
+.btn-danger {
+  color: #ff3b30;
+  border-color: #ff3b30;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #fff0ef;
+}
+
+.btn-icon {
+  padding: 4px 8px;
+  background: #f0f0f5;
+  border: 1px solid #d2d2d7;
+  color: #1d1d1f;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: #e5e5ea;
+}
+
+/* =============================================================================
+   Form Elements
+   ============================================================================= */
+
+.select, .select-sm {
+  font-family: inherit;
+  font-size: 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  background: white;
+  color: #1d1d1f;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+}
+
+.select-sm {
+  max-width: 160px;
+}
+
+.input, .textarea {
+  font-family: inherit;
+  font-size: 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  background: white;
+  color: #1d1d1f;
+  padding: 7px 10px;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: #0070c9;
+  box-shadow: 0 0 0 3px rgba(0,112,201,0.1);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 50px;
+  line-height: 1.4;
+}
+
+/* =============================================================================
+   Language Selector
+   ============================================================================= */
+
+.language-selector {
+  padding: 10px 14px;
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5ea;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-selector label {
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #6e6e73;
+}
+
+.lang-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+#lang-progress {
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* =============================================================================
+   Field Groups
+   ============================================================================= */
+
+.fields {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.field-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6e6e73;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-count {
+  font-weight: 400;
+  color: #aeaeb2;
+  font-size: 10px;
+}
+
+.char-count.warning {
+  color: #ff9500;
+}
+
+.char-count.over {
+  color: #ff3b30;
+}
+
+/* =============================================================================
+   Apply Options (field checkboxes)
+   ============================================================================= */
+
+.apply-options {
+  padding: 0 14px;
+}
+
+.apply-hint {
+  font-size: 11px;
+  color: #86868b;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.checkbox-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #1d1d1f;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #0070c9;
+  cursor: pointer;
+  margin: 0;
+}
+
+.checkbox-label span {
+  line-height: 1;
+}
+
+/* =============================================================================
+   Actions
+   ============================================================================= */
+
+.actions {
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* =============================================================================
+   Status / Progress
+   ============================================================================= */
+
+.status {
+  padding: 8px 14px 12px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 4px;
+  background: #e5e5ea;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0070c9, #34c759);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+#status-text {
+  font-size: 11px;
+  color: #6e6e73;
+  text-align: center;
+}
+
+/* =============================================================================
+   Dialog
+   ============================================================================= */
+
+.dialog {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.dialog-content {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  width: 280px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dialog-content label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6e6e73;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* =============================================================================
+   Scrollbar
+   ============================================================================= */
+
+body::-webkit-scrollbar {
+  width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #d2d2d7;
+  border-radius: 3px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: #aeaeb2;
+}
+
+/* =============================================================================
+   Loading Spinner (simple)
+   ============================================================================= */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.btn-primary .spinner {
+  border-color: rgba(255,255,255,0.3);
+  border-top-color: white;
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Icon Generator - ASC Metadata Filler</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; padding: 40px; text-align: center; }
+    canvas { border: 1px solid #ddd; margin: 10px; border-radius: 8px; cursor: pointer; }
+    .icon-row { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+    .icon-item { text-align: center; }
+    button { margin-top: 20px; padding: 12px 24px; font-size: 16px; cursor: pointer; 
+             background: #0070c9; color: white; border: none; border-radius: 8px; }
+    button:hover { background: #005bb5; }
+    p.hint { margin-top: 16px; color: #86868b; font-size: 13px; }
+    code { background: #f0f0f5; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Icon Generator</h1>
+  <p>Click each icon to download individually, or use the button below to download all three.</p>
+  
+  <div class="icon-row">
+    <div class="icon-item">
+      <canvas id="c16" width="16" height="16"></canvas>
+      <p>icon16.png</p>
+    </div>
+    <div class="icon-item">
+      <canvas id="c48" width="48" height="48"></canvas>
+      <p>icon48.png</p>
+    </div>
+    <div class="icon-item">
+      <canvas id="c128" width="128" height="128"></canvas>
+      <p>icon128.png</p>
+    </div>
+  </div>
+  
+  <button onclick="downloadAll()">Download All Icons</button>
+  <p class="hint">Save the downloaded files to the <code>icons/</code> folder in the extension directory.</p>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#0070c9');
+      gradient.addColorStop(1, '#005bb5');
+      
+      const radius = size * 0.2;
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.55}px -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('A', size / 2, size / 2 + size * 0.02);
+    }
+    
+    drawIcon(document.getElementById('c16'), 16);
+    drawIcon(document.getElementById('c48'), 48);
+    drawIcon(document.getElementById('c128'), 128);
+    
+    ['c16', 'c48', 'c128'].forEach(id => {
+      document.getElementById(id).addEventListener('click', function() {
+        this.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = `icon${this.width}.png`; a.click();
+          URL.revokeObjectURL(url);
+        });
+      });
+    });
+    
+    function downloadAll() {
+      ['c16', 'c48', 'c128'].forEach(id => {
+        const canvas = document.getElementById(id);
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = `icon${canvas.width}.png`; a.click();
+          URL.revokeObjectURL(url);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

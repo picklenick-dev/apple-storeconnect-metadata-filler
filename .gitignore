@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Chrome extension packed files
+*.crx
+*.pem
+
+# Node (if any)
+node_modules/
+
+# Reference files
+ios appstore.html

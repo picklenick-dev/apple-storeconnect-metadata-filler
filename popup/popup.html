@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASC Metadata Filler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- SVG Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-app" viewBox="0 0 16 16">
+      <rect x="2.5" y="0.5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="6" y1="12.5" x2="10" y2="12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="8" cy="3.5" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-warning" viewBox="0 0 16 16">
+      <path d="M8 1L15 14H1L8 1Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <line x1="8" y1="5.5" x2="8" y2="9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="8" cy="11.5" r=".7" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-folder" viewBox="0 0 16 16">
+      <path d="M2 3.5h4.5l1.5 1.5H14a1 1 0 011 1V13a1 1 0 01-1 1H2a1 1 0 01-1-1V4.5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-save" viewBox="0 0 16 16">
+      <rect x="1.5" y="1.5" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <rect x="3" y="3" width="10" height="8" rx=".5" fill="none" stroke="currentColor" stroke-width="1"/>
+      <rect x="5" y="3" width="2" height="8" fill="currentColor"/>
+      <rect x="3" y="12" width="10" height="1.5" rx=".5" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 16 16">
+      <path d="M3 4h10l-.8 9.5a1.2 1.2 0 01-1.2 1H5a1.2 1.2 0 01-1.2-1L3 4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <line x1="2" y1="4" x2="14" y2="4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="6" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="6.5" y1="6.5" x2="6.5" y2="11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      <line x1="9.5" y1="6.5" x2="9.5" y2="11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-export" viewBox="0 0 16 16">
+      <rect x="1.5" y="5" width="13" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M5 5L8 1.5 11 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="8" y1="8" x2="8" y2="1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-import" viewBox="0 0 16 16">
+      <rect x="1.5" y="1.5" width="13" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M5 11L8 14.5 11 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="8" y1="8" x2="8" y2="14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 16 16">
+      <path d="M2.5 6.5A6 6 0 0113 4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M13.5 9.5A6 6 0 013 11.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <polyline points="11,2 13,4.5 11,7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="5,14 3,11.5 5,9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-apply" viewBox="0 0 16 16">
+      <polyline points="3,8.5 6.5,12 13,5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 16 16">
+      <rect x="3" y="3" width="9" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <rect x="5" y="1" width="9" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </symbol>
+  </svg>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-top">
+      <h1><svg class="icon" width="18" height="18"><use href="#icon-app"/></svg> ASC Metadata Filler</h1>
+    </div>
+    <div id="page-info" class="page-info">
+      <span id="app-name">Loading...</span>
+      <span id="app-version" class="badge"></span>
+    </div>
+  </header>
+
+  <!-- Not on ASC page message -->
+  <div id="not-asc-page" class="message-box warning hidden">
+    <p><svg class="icon" width="16" height="16"><use href="#icon-warning"/></svg> Please navigate to an <strong>App Store Connect</strong> page to use this extension.</p>
+    <p class="hint">Go to your app's <em>Prepare for Submission</em> page.</p>
+  </div>
+
+  <!-- Main content (hidden when not on ASC) -->
+  <main id="main-content" class="hidden">
+    
+    <!-- Toolbar: Save/Load/Export/Import -->
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <select id="saved-sets-select" class="select-sm">
+          <option value="">-- Saved Sets --</option>
+        </select>
+        <button id="btn-load" class="btn btn-sm btn-outline" title="Load selected set"><svg class="btn-icon-svg" width="14" height="14"><use href="#icon-folder"/></svg> Load</button>
+        <button id="btn-save" class="btn btn-sm btn-outline" title="Save current translations"><svg class="btn-icon-svg" width="14" height="14"><use href="#icon-save"/></svg> Save</button>
+        <button id="btn-delete" class="btn btn-sm btn-outline btn-danger" title="Delete selected set"><svg class="btn-icon-svg" width="14" height="14"><use href="#icon-trash"/></svg></button>
+      </div>
+      <div class="toolbar-row">
+        <button id="btn-export" class="btn btn-sm btn-outline"><svg class="btn-icon-svg" width="14" height="14"><use href="#icon-export"/></svg> Export</button>
+        <button id="btn-import" class="btn btn-sm btn-outline"><svg class="btn-icon-svg" width="14" height="14"><use href="#icon-import"/></svg> Import</button>
+        <input type="file" id="import-file-input" accept=".json" class="hidden">
+        <button id="btn-fetch" class="btn btn-sm btn-primary" title="Fetch Promotional Text &amp; Description from previous app version">
+          <svg class="btn-icon-svg" width="14" height="14"><use href="#icon-refresh"/></svg> <span class="btn-text">Fetch from Previous Version</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Save dialog -->
+    <div id="save-dialog" class="dialog hidden">
+      <div class="dialog-content">
+        <label for="save-set-name">Set Name:</label>
+        <input type="text" id="save-set-name" placeholder="e.g., HandiPark v2.0.3" class="input">
+        <div class="dialog-buttons">
+          <button id="btn-save-confirm" class="btn btn-primary btn-sm">Save</button>
+          <button id="btn-save-cancel" class="btn btn-outline btn-sm">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Language Selector -->
+    <section class="language-selector">
+      <label for="language-select">Language:</label>
+      <div class="lang-nav">
+        <button id="btn-prev-lang" class="btn btn-icon" title="Previous language">◀</button>
+        <select id="language-select" class="select">
+          <option value="">-- Select Language --</option>
+        </select>
+        <button id="btn-next-lang" class="btn btn-icon" title="Next language">▶</button>
+      </div>
+      <span id="lang-progress" class="hint"></span>
+    </section>
+
+    <!-- Field Editors -->
+    <section class="fields">
+      <!-- Promotional Text -->
+      <div class="field-group">
+        <label for="field-promotionalText">
+          Promotional Text
+          <span class="char-count" id="count-promotionalText">0/170</span>
+        </label>
+        <textarea id="field-promotionalText" class="textarea" rows="3" maxlength="170" placeholder="Promotional text for this language..."></textarea>
+      </div>
+
+      <!-- Description -->
+      <div class="field-group">
+        <label for="field-description">
+          Description
+          <span class="char-count" id="count-description">0/4000</span>
+        </label>
+        <textarea id="field-description" class="textarea" rows="5" maxlength="4000" placeholder="App description for this language..."></textarea>
+      </div>
+
+      <!-- What's New -->
+      <div class="field-group">
+        <label for="field-whatsNew">
+          What's New
+          <span class="char-count" id="count-whatsNew">0/4000</span>
+        </label>
+        <textarea id="field-whatsNew" class="textarea" rows="3" maxlength="4000" placeholder="What's new text for this language..."></textarea>
+      </div>
+
+      <!-- Keywords -->
+      <div class="field-group">
+        <label for="field-keywords">
+          Keywords
+          <span class="char-count" id="count-keywords">0/100</span>
+        </label>
+        <input type="text" id="field-keywords" class="input" maxlength="100" placeholder="Keywords for this language (comma-separated)...">
+      </div>
+    </section>
+
+    <!-- Fields to Apply Selection -->
+    <section class="apply-options">
+      <p class="apply-hint">Select which fields to apply across all languages:</p>
+      <div class="checkbox-list">
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-promotionalText" checked>
+          <span>Promotional Text</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-description">
+          <span>Description</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-whatsNew" checked>
+          <span>What's New</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-keywords">
+          <span>Keywords</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="actions">
+      <button id="btn-apply-all" class="btn btn-primary btn-lg">
+        <svg class="btn-icon-svg" width="16" height="16"><use href="#icon-apply"/></svg> <span class="btn-text">Apply All Translations</span>
+      </button>
+      <button id="btn-copy-to-all" class="btn btn-outline" title="Copy current language's fields to all other languages">
+        <svg class="btn-icon-svg" width="14" height="14"><use href="#icon-copy"/></svg> Copy to All Languages
+      </button>
+    </section>
+
+    <!-- Status / Progress -->
+    <section id="status-area" class="status hidden">
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="status-text"></p>
+    </section>
+
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

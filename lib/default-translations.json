@@ -1,0 +1,13 @@
+{
+  "name": "Default",
+  "createdAt": "",
+  "updatedAt": "",
+  "appId": "",
+  "fields": {
+    "promotionalText": {},
+    "description": {},
+    "whatsNew": {},
+    "keywords": {}
+  },
+  "defaultWhatNew": "Stability fixes"
+}

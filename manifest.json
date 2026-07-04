@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "App Store Connect Metadata Filler",
+  "version": "1.0.0",
+  "description": "Fill Promotional Text, Description, What's New, and Keywords across all localized languages on App Store Connect with one click.",
+  "permissions": ["activeTab", "storage", "scripting", "notifications"],
+  "host_permissions": ["https://appstoreconnect.apple.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "App Store Connect Metadata Filler",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://appstoreconnect.apple.com/*"],
+      "js": ["content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
